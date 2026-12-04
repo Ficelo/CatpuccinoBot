@@ -27,8 +27,23 @@ services:
       - ./bot/.env
     environment:
       API_URL: "http://node-api:3000"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
     volumes:
       - ./bot/options.json:/app/options.json
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-catpuccinobot}
+      POSTGRES_PASSWORD: ${POSGRES_PASSWORD:-catpuccinobot}
+      POSTGRES_DB: ${POSTGRES_DB:-catpuccinobot}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
   database:
     build:
@@ -45,3 +60,6 @@ services:
     shm_size: '1gb'
     environment:
       - NODE_ENV=production
+
+volumes:
+  postgres_data:

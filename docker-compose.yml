@@ -38,13 +38,13 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-catpuccinobot}
-      POSTGRES_PASSWORD: ${POSGRES_PASSWORD:-catpuccinobot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-catpuccinobot}
       POSTGRES_DB: ${POSTGRES_DB:-catpuccinobot}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - postgres_init:/docker-entrypoint-initdb.d
+      - ./postgres_init:/docker-entrypoint-initdb.d
 
   database:
     build:

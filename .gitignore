@@ -6,3 +6,4 @@ api/images/*
 .env
 package-lock.json
 .idea
+*/target

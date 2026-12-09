@@ -16,7 +16,7 @@ pub struct Person {
 pub fn router() -> Router {
     Router::new()
         .route("/persons", get(get_persons).post(post_person))
-        .route("/persons/{id}", get(get_person))
+        .route("/persons/{id}", get(get_person).put(put_person).delete(delete_person))
 }
 
 #[utoipa::path(
@@ -83,4 +83,62 @@ async fn post_person(Extension(pool): Extension<Pool<Postgres>>, Json(new_person
     .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
 
     Ok(Json(person))
+}
+
+#[utoipa::path(
+    put,
+    path = "/persons/{id}",
+    request_body(
+        description = "Basic person",
+        content(
+            (Person)
+        )
+    ),
+    responses(
+        (status = 200, body=[Person]),
+        (status = 404),
+        (status = 500)
+    )
+)]
+async fn put_person(Extension(pool): Extension<Pool<Postgres>>, Json(updated_person): Json<Person>) -> Result<Json<Person>, StatusCode> {
+    info!("Put person request received");
+    let person = sqlx::query_as!(
+        Person,
+        "UPDATE persons SET discord_name = $1, ffxiv_name = $2, ffxiv_surname = $3,  ffxiv_server = $4 WHERE id = $5 RETURNING *",
+        updated_person.discord_name,
+        updated_person.ffxiv_name,
+        updated_person.ffxiv_surname,
+        updated_person.ffxiv_server,
+        updated_person.id
+    )
+    .fetch_one(&pool)
+    .await
+    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
+    Ok(Json(person))
+}
+
+#[utoipa::path(
+    delete,
+    path = "/persons/{id}",
+    responses(
+        (status = 200, body=[String]),
+        (status = 404)
+    )
+)]
+async fn delete_person(Extension(pool): Extension<Pool<Postgres>>, Path(id): Path<i32>) -> Result<Json<String>, StatusCode> {
+    info!("Delete person request received");
+    let rows_affected = sqlx::query!(
+        "DELETE FROM persons WHERE id = $1", id
+    )
+    .execute(&pool)
+    .await
+    .unwrap()
+    .rows_affected();
+    
+    if rows_affected == 0 {
+        Err(StatusCode::NOT_FOUND)
+    } else {
+        Ok(Json("Person deleted".to_string()))
+    }
 }

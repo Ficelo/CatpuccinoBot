@@ -8,13 +8,14 @@ use tracing_subscriber;
 
 mod persons;
 
-
 #[derive(OpenApi)]
 #[openapi(
     paths(
         persons::get_persons,
         persons::get_person,
-        persons::post_person
+        persons::post_person,
+        persons::put_person,
+        persons::delete_person
     ),
     components(
         schemas(persons::Person)

@@ -7,6 +7,7 @@ use tracing::{info, Level};
 use tracing_subscriber;
 
 mod persons;
+mod messages;
 
 #[derive(OpenApi)]
 #[openapi(
@@ -15,10 +16,13 @@ mod persons;
         persons::get_person,
         persons::post_person,
         persons::put_person,
-        persons::delete_person
+        persons::delete_person,
+        messages::get_messages,
+        messages::post_messages
     ),
     components(
-        schemas(persons::Person)
+        schemas(persons::Person),
+        schemas(messages::Message)
     )
 )]
 struct ApiDoc;
@@ -40,6 +44,7 @@ async fn main() -> Result<(), sqlx::Error> {
 
     let app = Router::new()
         .merge(persons::router())
+        .merge(messages::router())
         .layer(Extension(pool))
         .merge(SwaggerUi::new("/swagger-ui").url("/api-doc/openapi.json", ApiDoc::openapi()));
 

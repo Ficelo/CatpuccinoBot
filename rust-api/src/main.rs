@@ -18,7 +18,10 @@ mod messages;
         persons::put_person,
         persons::delete_person,
         messages::get_messages,
-        messages::post_messages
+        messages::get_message,
+        messages::post_message,
+        messages::put_message,
+        messages::delete_message
     ),
     components(
         schemas(persons::Person),

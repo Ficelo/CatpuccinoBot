@@ -8,6 +8,8 @@ use tracing_subscriber;
 
 mod persons;
 mod messages;
+mod agents;
+mod procs;
 
 #[derive(OpenApi)]
 #[openapi(
@@ -21,11 +23,23 @@ mod messages;
         messages::get_message,
         messages::post_message,
         messages::put_message,
-        messages::delete_message
+        messages::delete_message,
+        agents::get_agents,
+        agents::get_agent,
+        agents::post_agent,
+        agents::put_agent,
+        agents::delete_agent,
+        procs::get_procs,
+        procs::get_proc,
+        procs::post_proc,
+        procs::put_proc,
+        procs::delete_proc
     ),
     components(
         schemas(persons::Person),
-        schemas(messages::Message)
+        schemas(messages::Message),
+        schemas(agents::Agent),
+        schemas(procs::Proc)
     )
 )]
 struct ApiDoc;
@@ -48,6 +62,8 @@ async fn main() -> Result<(), sqlx::Error> {
     let app = Router::new()
         .merge(persons::router())
         .merge(messages::router())
+        .merge(agents::router())
+        .merge(procs::router())
         .layer(Extension(pool))
         .merge(SwaggerUi::new("/swagger-ui").url("/api-doc/openapi.json", ApiDoc::openapi()));
 

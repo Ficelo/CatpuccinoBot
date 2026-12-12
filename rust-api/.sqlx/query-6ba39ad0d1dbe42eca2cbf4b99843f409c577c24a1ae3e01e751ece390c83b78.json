@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE persons SET discord_name = $1, ffxiv_name = $2, ffxiv_surname = $3,  ffxiv_server = $4 WHERE id = $5 RETURNING *",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discord_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "discord_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "ffxiv_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "ffxiv_surname",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_surname"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "ffxiv_server",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_server"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "6ba39ad0d1dbe42eca2cbf4b99843f409c577c24a1ae3e01e751ece390c83b78"
+}

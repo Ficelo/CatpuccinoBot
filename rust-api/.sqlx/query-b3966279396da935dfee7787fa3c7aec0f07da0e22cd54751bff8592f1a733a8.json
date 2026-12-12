@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO messages (discord_name, text, attachment_link, messages_date) VALUES ($1, $2, $3, $4) RETURNING *;",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "messages",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discord_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "messages",
+            "name": "discord_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "text",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "messages",
+            "name": "text"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "attachment_link",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "messages",
+            "name": "attachment_link"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "messages_date",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "messages",
+            "name": "messages_date"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Text",
+        "Text",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "b3966279396da935dfee7787fa3c7aec0f07da0e22cd54751bff8592f1a733a8"
+}

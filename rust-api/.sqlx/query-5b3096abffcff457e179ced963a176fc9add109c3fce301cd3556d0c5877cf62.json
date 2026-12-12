@@ -1,0 +1,74 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT * FROM persons",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discord_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "discord_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "ffxiv_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "ffxiv_surname",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_surname"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "ffxiv_server",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_server"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "5b3096abffcff457e179ced963a176fc9add109c3fce301cd3556d0c5877cf62"
+}

@@ -1,0 +1,79 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO persons (discord_name, ffxiv_name, ffxiv_surname, ffxiv_server) VALUES ($1, $2, $3, $4) RETURNING *",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "discord_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "discord_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "ffxiv_name",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "ffxiv_surname",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_surname"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "ffxiv_server",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "persons",
+            "name": "ffxiv_server"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Varchar",
+        "Varchar",
+        "Varchar"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "d83360341fe6d4259ae61ea51b8aea53c9fe01e28da537160e804b3ac9cf8a9e"
+}

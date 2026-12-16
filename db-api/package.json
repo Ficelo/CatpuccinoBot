@@ -1,0 +1,28 @@
+{
+  "name": "db-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "keywords": [],
+  "author": "ficelo",
+  "license": "ISC",
+  "description": "",
+  "scripts": {
+    "start": "npx tsx src/server.ts"
+  },
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.23.1",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-dist": "^5.36.0",
+    "swagger-ui-express": "^5.0.1",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "ts-jest": "^29.4.11"
+  }
+}

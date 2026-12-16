@@ -45,22 +45,6 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  database:
-    build:
-      context: ./database
-      dockerfile: Dockerfile
-      args:
-        TARGETOS: linux
-        TARGETARCH: amd64
-    container_name: database
-    restart: unless-stopped
-    ports:
-      - "3002:3002"
-    platform: linux/amd64
-    shm_size: '1gb'
-    environment:
-      - NODE_ENV=production
-
   rust-api:
     build:
       context: ./rust-api

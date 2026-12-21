@@ -1,0 +1,354 @@
+openapi: 3.0.0
+info:
+  title: Catpuccino Database API
+  version: 1.0.0
+paths:
+  /persons:
+    get:
+      summary: List persons
+      responses:
+        '200':
+          description: Persons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Person'
+    post:
+      summary: Create a person
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonInput'
+      responses:
+        '201':
+          description: Created person
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Person'
+  /persons/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Get a person
+      responses:
+        '200':
+          description: Person
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Person'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Replace a person
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PersonInput'
+      responses:
+        '200':
+          description: Updated person
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Person'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete a person
+      responses:
+        '204':
+          description: Person deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /messages:
+    get:
+      summary: List messages
+      responses:
+        '200':
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Message'
+    post:
+      summary: Create a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageInput'
+      responses:
+        '201':
+          description: Created message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+  /messages/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Get a message
+      responses:
+        '200':
+          description: Message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Replace a message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MessageInput'
+      responses:
+        '200':
+          description: Updated message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Message'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete a message
+      responses:
+        '204':
+          description: Message deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /agents:
+    get:
+      summary: List agents
+      responses:
+        '200':
+          description: Agents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Agent'
+    post:
+      summary: Create an agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentInput'
+      responses:
+        '201':
+          description: Created agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Agent'
+  /agents/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Get an agent
+      responses:
+        '200':
+          description: Agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Agent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Replace an agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgentInput'
+      responses:
+        '200':
+          description: Updated agent
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Agent'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete an agent
+      responses:
+        '204':
+          description: Agent deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /procs:
+    get:
+      summary: List proc records
+      responses:
+        '200':
+          description: Proc records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Proc'
+    post:
+      summary: Create a proc record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcInput'
+      responses:
+        '201':
+          description: Created proc record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc'
+  /procs/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Get a proc record
+      responses:
+        '200':
+          description: Proc record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      summary: Replace a proc record
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProcInput'
+      responses:
+        '200':
+          description: Updated proc record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Proc'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      summary: Delete a proc record
+      responses:
+        '204':
+          description: Proc record deleted
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  parameters:
+    Id:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+  responses:
+    NotFound:
+      description: Resource not found
+  schemas:
+    Person:
+      allOf:
+        - $ref: '#/components/schemas/PersonInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+    PersonInput:
+      type: object
+      properties:
+        discord_name:
+          type: string
+          nullable: true
+        ffxiv_name:
+          type: string
+          nullable: true
+        ffxiv_surname:
+          type: string
+          nullable: true
+        ffxiv_server:
+          type: string
+          nullable: true
+    Message:
+      allOf:
+        - $ref: '#/components/schemas/MessageInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+    MessageInput:
+      type: object
+      properties:
+        discord_name:
+          type: string
+          nullable: true
+        text:
+          type: string
+          nullable: true
+        attachment_link:
+          type: string
+          nullable: true
+        messages_date:
+          type: string
+          nullable: true
+    Agent:
+      allOf:
+        - $ref: '#/components/schemas/AgentInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+    AgentInput:
+      type: object
+      properties:
+        name:
+          type: string
+          nullable: true
+    Proc:
+      allOf:
+        - $ref: '#/components/schemas/ProcInput'
+        - type: object
+          properties:
+            id:
+              type: integer
+    ProcInput:
+      type: object
+      properties:
+        person_id:
+          type: integer
+          nullable: true
+        message_id:
+          type: integer
+          nullable: true
+        agent_id:
+          type: integer
+          nullable: true

@@ -1,0 +1,27 @@
+CREATE TABLE IF NOT EXISTS persons (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  discord_name VARCHAR(128),
+  ffxiv_name VARCHAR(128),
+  ffxiv_surname VARCHAR(128),
+  ffxiv_server VARCHAR(128)
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  discord_name VARCHAR(128),
+  text TEXT,
+  attachment_link TEXT,
+  messages_date VARCHAR(128)
+);
+
+CREATE TABLE IF NOT EXISTS agents (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name VARCHAR(128)
+);
+
+CREATE TABLE IF NOT EXISTS procs (
+  id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  person_id INT REFERENCES persons(id),
+  message_id INT REFERENCES messages(id),
+  agent_id INT REFERENCES agents(id)
+);

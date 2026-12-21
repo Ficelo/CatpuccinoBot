@@ -1,0 +1,35 @@
+{
+  "name": "db-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "keywords": [],
+  "author": "ficelo",
+  "license": "ISC",
+  "description": "",
+  "scripts": {
+    "start": "tsx src/migrations.ts up && tsx src/server.ts",
+    "db:migrate": "tsx src/migrations.ts up",
+    "db:rollback": "tsx src/migrations.ts down",
+    "db:migration:create": "tsx src/migrations.ts create"
+  },
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "pg": "^8.23.1",
+    "swagger-ui-dist": "^5.36.0",
+    "swagger-ui-express": "^5.0.1",
+    "tsx": "^4.23.16",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.19.1",
+    "@types/swagger-ui-express": "^4.1.8",
+    "ts-jest": "^29.4.11",
+    "typescript": "^5.9.3"
+  }
+}

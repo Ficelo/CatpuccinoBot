@@ -32,11 +32,11 @@ jobs:
     needs:
       - bot-unit-tests
 
-    runs-on: [self-hosted, linux]
+    runs-on: [self-hosted, linux, catpuccinobot]
 
     defaults:
       run:
-        working-directory: /home/teiva/projets/catpuccinobot/CatpuccinoBot
+        working-directory: /home/teiva/catpuccinobot
 
     steps:
       - name: Check repository

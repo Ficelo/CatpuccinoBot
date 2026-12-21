@@ -1,70 +1,20 @@
 import { Router } from "express";
-import { createPerson, getAllPersons, getPersonById } from "../controllers/personsController";
+import { createPerson, deletePerson, getAllPersons, getPersonById, updatePerson } from "../controllers/personsController";
 import { person } from "../models/personsModel";
+import { parseId } from "../utils/routeUtils";
 
 const router = Router();
 
-/**
- * @swagger
- * components:
- *  schemas:
- *    Person:
- *      type: object
- *      properties:
- *        id:
- *          type: string
- *        discord_name:
- *          type: string
- *        ffxiv_name:
- *          type: string
- *        ffxiv_surname:
- *          type: string
- *        ffxiv_server:
- *          type: string
- */
-
-/**
- * @swagger
- * /persons:
- *    get:
- *      summary: Get all the persons
- *      responses:
- *        200:
- *          description: The persons
- *          content:
- *            application/json:
- *              schema:
- *                type: array
- *                $ref: '#components/schemas/Person'
- */
 router.get("/", async (req, res) => {
   const persons = await getAllPersons();
   return res.json(persons);
 });
 
-/**
- * @swagger
- * /persons/{id}:
- *    get:
- *      summary: Get the info on a person in the server
- *      parameters:
- *          - in: path
- *            name: id
- *            required: true
- *            schema:
- *              type: number
- *      responses:
- *        200:
- *          description: The person
- *          content:
- *            application/json:
- *              schema:
- *                $ref: '#components/schemas/Person'
- *        404:
- *          description: Could not find person with this id
- */
 router.get("/:id", async (req, res) => {
-    const id = Number(req.params.id);
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: "id must be a positive integer" });
+  }
     const person = await getPersonById(id);
 
     if (!person) {
@@ -76,31 +26,7 @@ router.get("/:id", async (req, res) => {
     return res.json(person);
 });
 
-/**
- * @swagger
- * /persons:
- *  post:
- *    summary: Create a new person
- *    requestBody:
- *        required: true
- *        content:
- *          application/json:
- *            schema:
- *              $ref: '#components/schemas/Person'
- *    responses:
- *      201:
- *        description: The person is created
- *        content:
- *          application/json:
- *            schema:
- *              $ref: '#components/schemas/Person'
- *      500:
- *        description: Could not create the person
- *        content:
- *          application/json:
- */
 router.post("/", async (req, res) => {
-  console.log(req.body);
   const newPerson = req.body as person;
   const createdNewPerson = await createPerson(newPerson);
 
@@ -111,6 +37,32 @@ router.post("/", async (req, res) => {
   }
 
   return res.status(201).json(createdNewPerson);
+});
+
+router.put("/:id", async (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: "id must be a positive integer" });
+  }
+
+  const updated = await updatePerson(id, req.body as person);
+  if (!updated) {
+    return res.status(404).json({ error: "Could not find person with this id", id });
+  }
+  return res.json(updated);
+});
+
+router.delete("/:id", async (req, res) => {
+  const id = parseId(req.params.id);
+  if (id === null) {
+    return res.status(400).json({ error: "id must be a positive integer" });
+  }
+
+  const deleted = await deletePerson(id);
+  if (!deleted) {
+    return res.status(404).json({ error: "Could not find person with this id", id });
+  }
+  return res.status(204).end();
 });
 
 export default router;

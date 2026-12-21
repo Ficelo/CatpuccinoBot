@@ -1,0 +1,2 @@
+-- The baseline migration is intentionally non-destructive and cannot be rolled back.
+-- Keep this file empty so rollback tracking can never drop an existing application schema.

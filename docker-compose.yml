@@ -45,20 +45,5 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-  rust-api:
-    build:
-      context: ./rust-api
-      dockerfile: Dockerfile
-    depends_on:
-       - postgres
-    container_name: rust-api
-    env_file:
-      - ./rust-api/.env
-    restart: unless-stopped
-    ports:
-      - "5000:5000"
-    platform: linux/amd64
-    
-
 volumes:
   postgres_data:

@@ -3,15 +3,13 @@ import dotenv from "dotenv";
 dotenv.config();
 
 interface Config {
-  port: Number,
-  nodeEnv: String
+  port: number,
+  nodeEnv: string
 }
 
-const config : Config = {
-  port: Number(process.env.port) || 5000,
-  nodeEnv: process.env.nodeEnv || "developement"
+const config: Config = {
+  port: Number(process.env.PORT ?? process.env.port) || 5000,
+  nodeEnv: process.env.NODE_ENV ?? process.env.nodeEnv ?? "development"
 };
-
-console.info("Test env port", config.port);
 
 export default config;

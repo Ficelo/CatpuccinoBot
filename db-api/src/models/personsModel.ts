@@ -1,7 +1,7 @@
 export interface person {
   id?: number,
-  discord_name: string,
-  ffxiv_name: string,
-  ffxiv_surname: string,
-  ffxiv_server: string
+  discord_name?: string | null,
+  ffxiv_name?: string | null,
+  ffxiv_surname?: string | null,
+  ffxiv_server?: string | null
 }

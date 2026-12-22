@@ -30,6 +30,27 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Person'
+  /persons/discord/{name}:
+    get:
+      summary: Get a person from their discord name
+      responses:
+        '200':
+          description: Person
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Person'
+  /persons/ffxiv:
+    get:
+      summary: Get a person from their ffxiv info (name, surname, server)
+      responses:
+        '200':
+          description: Person
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Person'
+
   /persons/{id}:
     parameters:
       - $ref: '#/components/parameters/Id'

@@ -9,6 +9,26 @@ export async function getPersonById(id: number) {
   return result.rows[0];
 }
 
+export async function getPersonByDiscordId(discord_name: string) {
+  const result = await pool.query(
+    "SELECT * FROM persons WHERE discord_name = $1",
+    [discord_name]
+  );
+  return result.rows[0];
+}
+
+export async function getPersonByFFXIVInfo(person: person) {
+  const result = await pool.query(
+    "SELECT * FROM persons WHERE ffxiv_name = $1 AND ffxiv_surname = $2 AND ffxiv_server = $3",
+    [
+      person.ffxiv_name,
+      person.ffxiv_surname,
+      person.ffxiv_server
+    ]
+  );
+  return result.rows[0];
+}
+
 export async function getAllPersons() {
   const result = await pool.query(
     "SELECT * FROM persons"

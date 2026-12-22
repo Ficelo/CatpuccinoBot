@@ -1,4 +1,5 @@
 import asyncio
+from client.client import Client
 import discord
 from discord.ext import commands, tasks
 import re
@@ -17,7 +18,8 @@ load_dotenv()
 
 descrption = "A banger bot to do some stuff in the Catputccino discord"
 
-api_url = os.getenv("API_URL", "http://localhost:3000")
+node_api_url = os.getenv("API_URL", "http://localhost:3000")
+db_api_url = os.getenv("DB_URL", "http://db-api:5000")
 options_file = "/app/options.json"
 up_channel_id = int(os.getenv("GOING_UP_CHANNEL", 0))
 
@@ -35,8 +37,9 @@ intents.reactions = True
 
 bot = commands.Bot(command_prefix="?", description=descrption, intents=intents)
 
-
 messageLinkRegex = re.compile(r"https://discord.com/channels/(\d+)/(\d+)/(\d+)")
+
+client = Client(db_api_url)
 
 @bot.event
 async def on_ready():
@@ -59,6 +62,12 @@ async def update_server_time():
 async def on_message(message):
     if message.author == bot.user or message.content[0] == "?":
         return
+
+    message_author = client.get_person_by_discord_name(message.author.name)
+
+    if message_author == None:
+        print("creating new person")
+        client.create_person_from_discord_name(message.author.name)
 
     agentManager.set_message(message)
     await agentManager.run_agents()

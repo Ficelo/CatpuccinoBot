@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createPerson, deletePerson, getAllPersons, getPersonById, updatePerson } from "../controllers/personsController";
+import { createPerson, deletePerson, getAllPersons, getPersonByDiscordId, getPersonByFFXIVInfo, getPersonById, updatePerson } from "../controllers/personsController";
 import { person } from "../models/personsModel";
 import { parseId } from "../utils/routeUtils";
 
@@ -24,6 +24,30 @@ router.get("/:id", async (req, res) => {
     }
 
     return res.json(person);
+});
+
+router.get("/discord/:name", async (req, res) => {
+  const discord_name = req.params.name;
+  const person = await getPersonByDiscordId(discord_name);
+
+  if (!person) {
+    return res
+      .status(404)
+      .json({error: "Could not find person with this discord name: ", discord_name});
+  }
+  return res.json(person);
+});
+
+router.get("/ffxiv", async (req, res) => {
+  const partial_person = req.body as person;
+  const complete_person = await getPersonByFFXIVInfo(partial_person);
+
+  if (!complete_person) {
+    return res
+      .status(404)
+      .json({error: "Could not find person with these ffxiv informations: ", partial_person});
+  }
+  return res.json(complete_person);
 });
 
 router.post("/", async (req, res) => {

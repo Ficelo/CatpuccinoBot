@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { pool } from "./pool";
 
 const migrationsDirectory = fileURLToPath(new URL("../migrations/", import.meta.url));
-const migrationPattern = /^\d+_[a-z0-9-]+\.up\.sql$/;
+const migrationPattern = /^\d+_[a-z0-9_-]+\.up\.sql$/;
 
 async function migrationFiles() {
   return (await readdir(migrationsDirectory))
